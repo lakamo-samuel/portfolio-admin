@@ -5,17 +5,17 @@ import { Save } from "lucide-react";
 import type { SiteContent } from "../lib/site-content";
 
 function Input({ label, value, onChange, type = "text" }: { label: string; value: string; onChange: (value: string) => void; type?: string }) {
-  return <label className="block text-sm text-[#a3a3a3]">{label}<input type={type} value={value} onChange={event => onChange(event.target.value)} className="mt-2 w-full rounded-lg border border-[#262626] bg-[#080808] px-3 py-2.5 text-sm text-[#fafafa] outline-none focus:border-[#737373]" /></label>;
+  return <label className="block text-sm text-[#a3a3a3]">{label}<input type={type} value={value} onChange={event => onChange(event.target.value)} className="dashboard-input mt-2 w-full rounded-lg px-3 py-2.5 text-sm text-[#fafafa] outline-none" /></label>;
 }
 function Area({ label, value, onChange, rows = 4 }: { label: string; value: string; onChange: (value: string) => void; rows?: number }) {
-  return <label className="block text-sm text-[#a3a3a3]">{label}<textarea rows={rows} value={value} onChange={event => onChange(event.target.value)} className="mt-2 w-full resize-y rounded-lg border border-[#262626] bg-[#080808] px-3 py-2.5 text-sm leading-6 text-[#fafafa] outline-none focus:border-[#737373]" /></label>;
+  return <label className="block text-sm text-[#a3a3a3]">{label}<textarea rows={rows} value={value} onChange={event => onChange(event.target.value)} className="dashboard-input mt-2 w-full resize-y rounded-lg px-3 py-2.5 text-sm leading-6 text-[#fafafa] outline-none" /></label>;
 }
 
 export default function ContentEditor({ content, onChange, onSave, saving }: { content: SiteContent; onChange: (value: SiteContent) => void; onSave: () => void; saving: boolean }) {
   const [section, setSection] = useState("Hero");
   const set = (group: Exclude<keyof SiteContent, "themeDefault">, key: string, value: unknown) => onChange({ ...content, [group]: { ...content[group], [key]: value } } as SiteContent);
   const sections = ["Hero", "About", "Skills", "Contact", "Links & theme"];
-  const card = "rounded-xl border border-[#262626] bg-[#111] p-5 sm:p-6";
+  const card = "dashboard-card rounded-2xl border p-5 sm:p-6";
 
   return <div className="grid gap-6 xl:grid-cols-[190px_minmax(0,1fr)]">
     <nav aria-label="Content sections" className="flex gap-1 overflow-x-auto xl:flex-col xl:overflow-visible">{sections.map(item => <button key={item} onClick={() => setSection(item)} className={`shrink-0 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${section === item ? "bg-[#171717] text-white" : "text-[#737373] hover:bg-[#111] hover:text-[#fafafa]"}`}>{item}</button>)}</nav>
